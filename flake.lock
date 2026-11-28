@@ -386,11 +386,11 @@
     "tmux-link-picker": {
       "flake": false,
       "locked": {
-        "lastModified": 1795906588,
-        "narHash": "sha256-1f9/e/SlJLIbNcW7IsSis0zTQQwDYR94zXGiY6AlK5Q=",
+        "lastModified": 1795908123,
+        "narHash": "sha256-WallNqeD4RW4xwCfKUJJ7wof3FeRk5mb34P0koq1Sv4=",
         "owner": "jlodenius",
         "repo": "tmux-link-picker",
-        "rev": "c6a6b9bac766c3ca068bef434772cef1d7a31215",
+        "rev": "6c6e949b5e2952b3e1f229eb19e86e1d626606aa",
         "type": "github"
       },
       "original": {

@@ -31,7 +31,8 @@
             plugin = pkgs.callPackage "${inputs.tmux-link-picker}/package.nix" {};
             extraConfig = ''
               set -g @link-picker-opener "${openTarget}/bin/tmux-helium-open"
-              set -g @link-picker-color 'fg:${c.foreground},bg:${c.background},fg+:${c.cyan},bg+:${c.selection},prompt:${c.cyan},pointer:${c.yellow},hl:${c.yellow},hl+:${c.yellow}'
+              set -g @link-picker-hint-fg '${c.background}'
+              set -g @link-picker-hint-bg '${c.yellow}'
             '';
           }
           (tmuxPlugins.mkTmuxPlugin {
