@@ -6,7 +6,51 @@
   }: let
     c = config.colours;
   in {
-    home-manager.users.jacob = {pkgs, ...}: {
+    home-manager.users.jacob = {pkgs, ...}: let
+      pickTarget = pkgs.writeShellApplication {
+        name = "tmux-pick-target";
+        runtimeInputs = [pkgs.coreutils pkgs.jq pkgs.niri pkgs.tmux pkgs.thumbs pkgs.wl-clipboard];
+        text = ''
+          selection=$(mktemp)
+          trap 'rm -f -- "$selection"' EXIT
+          tmux capture-pane -pJ | thumbs --unique --reverse --target "$selection" \
+            --position off_right --contrast \
+            --fg-color '${c.foreground}' --bg-color '${c.background}' \
+            --select-fg-color '${c.cyan}' --select-bg-color '${c.selection}' \
+            --hint-fg-color '${c.background}' --hint-bg-color '${c.yellow}' \
+            --multi-fg-color '${c.background}' --multi-bg-color '${c.muted.yellow}'
+          [[ -s "$selection" ]] || exit 0
+          target=$(<"$selection")
+
+          if [[ "$1" == copy ]]; then
+            # The clipboard owner outlives the popup; don't let it keep the PTY open.
+            printf '%s' "$target" | wl-copy >/dev/null 2>&1
+            exit 0
+          fi
+
+          case "$target" in
+            http://*|https://*|file:///*) ;;
+            *)
+              case "$target" in
+                \~/*) target="$HOME/''${target:2}" ;;
+              esac
+              if [[ ! -f "$target" ]]; then
+                tmux display-message 'Not a web link or an existing file'
+                exit 0
+              fi
+              target=$(realpath -ms -- "$target")
+              ;;
+          esac
+          helium-open "$target"
+          # A launch from a tmux popup may not activate Helium on Wayland.
+          window=$(niri msg -j windows 2>/dev/null | jq -r \
+            '[.[] | select(.app_id == "helium")] | min_by(.id) | .id // empty') || window=""
+          if [[ -n "$window" ]]; then
+            niri msg action focus-window --id "$window" 2>/dev/null || true
+          fi
+        '';
+      };
+    in {
       programs.tmux = {
         enable = true;
         keyMode = "vi";
@@ -46,6 +90,9 @@
           # Vim-like copy mode bindings
           bind-key -T copy-mode-vi v send-keys -X begin-selection
           bind-key -T copy-mode-vi y send-keys -X copy-selection-and-cancel
+
+          bind-key f display-popup -E -B -w 100% -h 100% -d '#{pane_current_path}' ${pickTarget}/bin/tmux-pick-target open
+          bind-key F display-popup -E -B -w 100% -h 100% -d '#{pane_current_path}' ${pickTarget}/bin/tmux-pick-target copy
 
           # Split windows & open in current path
           unbind %
