@@ -22,6 +22,21 @@
           [[ -s "$selection" ]] || exit 0
           target=$(<"$selection")
 
+          # Thumbs can include a Markdown link's closing delimiter and sentence period.
+          if [[ "$target" == http://* || "$target" == https://* ]]; then
+            url=$target
+            if [[ "$url" == *').' ]]; then
+              url=''${url%.}
+            fi
+            opens=''${url//[^\(]/}
+            closes=''${url//[^\)]/}
+            while [[ "$url" == *')' ]] && ((''${#closes} > ''${#opens})); do
+              url=''${url%)}
+              closes=''${closes%)}
+              target=$url
+            done
+          fi
+
           if [[ "$1" == copy ]]; then
             # The clipboard owner outlives the popup; don't let it keep the PTY open.
             printf '%s' "$target" | wl-copy >/dev/null 2>&1
