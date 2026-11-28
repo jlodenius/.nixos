@@ -239,11 +239,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795305132,
-        "narHash": "sha256-suBwlCAY6qv3pJ/Xs+wADgPcyRwGd2mOKhSExe/LWTI=",
+        "lastModified": 1795888965,
+        "narHash": "sha256-a7mhgVC0CDA2/mJHPQQKuAyMbdbubuYiPGb2bWSOGOQ=",
         "owner": "jlodenius",
         "repo": "paj",
-        "rev": "cdbba5fcc4acc4b9e043ebe6b998e88767b5907d",
+        "rev": "f6a20f6fa20a58b9e758cbe87480d6fd302aa29c",
         "type": "github"
       },
       "original": {
@@ -293,11 +293,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795305132,
-        "narHash": "sha256-A6T9Pl5+hMy4Dnm7abyrHH7ZIdS+jmjwMvTwaQClTGc=",
+        "lastModified": 1795888965,
+        "narHash": "sha256-BHwiLTRsvFzDr81PKTfUH/wEO/GXykeSiMVspVe8xO8=",
         "owner": "jlodenius",
         "repo": "paj-rc",
-        "rev": "3390732ee9784a0235316dbae08eca4edf11afe1",
+        "rev": "caa62ce7de969d1f7cc713d106ba47ad2c662de0",
         "type": "github"
       },
       "original": {

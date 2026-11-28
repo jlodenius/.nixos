@@ -14,5 +14,5 @@
   "defaultModel": "gpt-6.2-sol",
   "defaultThinkingLevel": "medium",
   "lastChangelogVersion": "1.5.2",
-  "hideThinkingBlock": false
+  "hideThinkingBlock": true
 }
