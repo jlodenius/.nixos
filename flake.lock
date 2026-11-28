@@ -341,6 +341,7 @@
         "paj-rc": "paj-rc",
         "paj-voice": "paj-voice",
         "stockfin": "stockfin",
+        "tmux-link-picker": "tmux-link-picker",
         "vgit-nvim": "vgit-nvim",
         "vim-maximizer": "vim-maximizer",
         "wrapper-modules": "wrapper-modules"
@@ -379,6 +380,23 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "tmux-link-picker": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795906588,
+        "narHash": "sha256-1f9/e/SlJLIbNcW7IsSis0zTQQwDYR94zXGiY6AlK5Q=",
+        "owner": "jlodenius",
+        "repo": "tmux-link-picker",
+        "rev": "c6a6b9bac766c3ca068bef434772cef1d7a31215",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jlodenius",
+        "ref": "master",
+        "repo": "tmux-link-picker",
         "type": "github"
       }
     },

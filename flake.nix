@@ -59,6 +59,11 @@
       flake = false;
     };
 
+    tmux-link-picker = {
+      url = "github:jlodenius/tmux-link-picker/master";
+      flake = false;
+    };
+
     # Neovim plugin sources
     paj-nvim = {
       url = "github:jlodenius/paj.nvim/master";
