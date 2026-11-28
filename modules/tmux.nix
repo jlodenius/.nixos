@@ -23,7 +23,7 @@
           target=$(<"$selection")
 
           # Thumbs can include a Markdown link's closing delimiter and sentence period.
-          if [[ "$target" == http://* || "$target" == https://* ]]; then
+          if [[ "$target" == http://* || "$target" == https://* || "$target" == file:///* ]]; then
             url=$target
             if [[ "$url" == *').' ]]; then
               url=''${url%.}
