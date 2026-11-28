@@ -13,8 +13,6 @@ WlSessionLock {
 
     locked: LockState.locked
 
-    // Set to false to restore the original lockscreen visuals.
-    property bool blackScreen: true
     WlSessionLockSurface {
         id: surface
 
@@ -183,35 +181,6 @@ WlSessionLock {
                 font.pixelSize: Theme.fontSize - 1
                 renderType: Text.NativeRendering
                 anchors.verticalCenter: parent.verticalCenter
-            }
-        }
-
-        Rectangle {
-            anchors.fill: parent
-            color: "black"
-            visible: lock.blackScreen
-            z: 100
-
-            Column {
-                anchors.centerIn: parent
-                spacing: 16
-
-                Text {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    text: "•".repeat(password.text.length)
-                    color: Theme.fg
-                    font.family: Theme.fontFamily
-                    font.pixelSize: 20
-                    font.letterSpacing: 4
-                }
-
-                Text {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    text: surface.failed ? LockState.authError : ""
-                    color: Theme.red
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSize
-                }
             }
         }
 
