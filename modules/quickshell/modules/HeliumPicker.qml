@@ -60,8 +60,18 @@ Picker {
         return "https://duckduckgo.com/?q=" + encodeURIComponent(t)
     }
 
+    property string _pendingTarget: ""
+
     function _openTarget(target) {
+        _pendingTarget = target
+    }
+
+    onActiveChanged: {
+        // Wait for the picker surface to close before handing focus to Helium.
+        if (active || !_pendingTarget) return
+        const target = _pendingTarget
+        _pendingTarget = ""
         Quickshell.execDetached([
-            Quickshell.env("HOME") + "/.config/niri/scripts/helium-open.sh", target])
+            Quickshell.env("HOME") + "/.config/niri/scripts/helium-open.sh", "--focus", target])
     }
 }

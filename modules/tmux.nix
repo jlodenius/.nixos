@@ -5,15 +5,8 @@
     home-manager.users.jacob = {pkgs, ...}: let
       openTarget = pkgs.writeShellApplication {
         name = "tmux-helium-open";
-        runtimeInputs = [pkgs.jq pkgs.niri];
         text = ''
-          helium-open "$1"
-          # Opening from a popup may not focus Helium on Wayland.
-          window=$(niri msg -j windows 2>/dev/null | jq -r \
-            '[.[] | select(.app_id == "helium")] | min_by(.id) | .id // empty') || window=""
-          if [[ -n "$window" ]]; then
-            niri msg action focus-window --id "$window" 2>/dev/null || true
-          fi
+          exec helium-open --focus "$1"
         '';
       };
     in {

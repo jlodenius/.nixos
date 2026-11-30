@@ -79,7 +79,7 @@
     }: let
       heliumOpen = pkgs.writeShellApplication {
         name = "helium-open";
-        runtimeInputs = [pkgs.jq pkgs.coreutils];
+        runtimeInputs = [pkgs.jq pkgs.coreutils pkgs.niri];
         text = lib.removePrefix "#!/usr/bin/env bash\n" (builtins.readFile ./niri/scripts/helium-open.sh);
       };
       heliumMimeTypes = [
