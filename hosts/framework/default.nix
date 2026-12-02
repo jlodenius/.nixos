@@ -96,6 +96,13 @@ in {
         boot.loader.efi.canTouchEfiVariables = true;
         networking.firewall.enable = false;
 
+        nix.gc = {
+          automatic = true;
+          dates = "weekly";
+          persistent = true;
+          options = "--delete-older-than 7d";
+        };
+
         # Note:
         # Set these once at install time, never change. Ensures backwards compatibility
         # when NixOS/home-manager modules change defaults between releases.
