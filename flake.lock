@@ -293,11 +293,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795888965,
-        "narHash": "sha256-BHwiLTRsvFzDr81PKTfUH/wEO/GXykeSiMVspVe8xO8=",
+        "lastModified": 1796247825,
+        "narHash": "sha256-SynKp0UXKAFSwHscDD/RXEoQOw6IdCQ5wk1tfGWGJak=",
         "owner": "jlodenius",
         "repo": "paj-rc",
-        "rev": "caa62ce7de969d1f7cc713d106ba47ad2c662de0",
+        "rev": "c2d9db7564ef601e8969370bc09a112726a16a32",
         "type": "github"
       },
       "original": {
