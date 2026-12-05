@@ -8,8 +8,9 @@ Item {
     id: root
 
     property int usage: 0
-    property int prevTotal: 0
-    property int prevIdle: 0
+    // Cumulative /proc/stat counters can exceed QML's 32-bit int range.
+    property real prevTotal: 0
+    property real prevIdle: 0
 
     implicitWidth: row.implicitWidth + Theme.modulePadH * 2
     implicitHeight: parent ? parent.height : Theme.barHeight
