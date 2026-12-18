@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import Quickshell.Bluetooth
 import Quickshell.Services.Pipewire
 import ".."
 
@@ -10,6 +11,7 @@ Item {
     readonly property var sink: Pipewire.defaultAudioSink
     readonly property real volume: sink && sink.audio ? sink.audio.volume : 0
     readonly property bool muted: sink && sink.audio ? sink.audio.muted : false
+    readonly property var connectedDevices: Bluetooth.devices.values.filter(device => device.connected)
     readonly property bool headphones: {
         if (!sink) return false
         const n = (sink.name || "").toLowerCase()
@@ -36,6 +38,49 @@ Item {
             if (wheel.angleDelta.y === 0) return   // ignore horizontal scroll
             const step = wheel.angleDelta.y > 0 ? 0.01 : -0.01
             root.sink.audio.volume = Math.max(0, Math.min(1, root.sink.audio.volume + step))
+        }
+    }
+
+    HoverHandler {
+        id: bluetoothHover
+        enabled: root.connectedDevices.length > 0
+    }
+
+    PopupWindow {
+        anchor.item: root
+        anchor.rect.width: root.width
+        anchor.rect.height: root.height
+        anchor.edges: Edges.Bottom
+        anchor.gravity: Edges.Bottom
+        visible: root.visible && bluetoothHover.enabled && bluetoothHover.hovered
+        implicitWidth: Math.min(batteryText.implicitWidth, 340) + 24
+        implicitHeight: batteryText.implicitHeight + 16
+        color: "transparent"
+        mask: Region {}
+
+        Rectangle {
+            anchors.fill: parent
+            color: Theme.bg
+            radius: Theme.barRadius
+            border.color: Theme.hairline
+
+            BarText {
+                id: batteryText
+                anchors.fill: parent
+                anchors.leftMargin: 12
+                anchors.rightMargin: 12
+                anchors.topMargin: 8
+                anchors.bottomMargin: 8
+                color: Theme.fg
+                textFormat: Text.PlainText
+                wrapMode: Text.Wrap
+                text: root.connectedDevices.map(device => {
+                    const battery = device.batteryAvailable
+                        ? Math.round(device.battery * 100) + "%"
+                        : "Battery unavailable"
+                    return (device.name || device.address) + ": " + battery
+                }).join("\n")
+            }
         }
     }
 
