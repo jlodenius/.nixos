@@ -26,6 +26,10 @@ in
     inherit src;
 
     postPatch = ''
+      # Pi 1.10 renders model before cwd; bridge 0.12.1 otherwise breaks prompt capture.
+      substituteInPlace src/transcript.ts \
+        --replace-fail '["cwd", 7]' '["model", 7], ["cwd", 8]'
+
       cp ${writeText "package.json" (builtins.toJSON package)} package.json
       cp ${writeText "package-lock.json" (builtins.toJSON packageLock)} package-lock.json
     '';
