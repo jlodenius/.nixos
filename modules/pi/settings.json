@@ -11,7 +11,7 @@
     "claude-bridge/*"
   ],
   "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-6.2-sol",
+  "defaultModel": "gpt-6.3-astra",
   "defaultThinkingLevel": "medium",
   "lastChangelogVersion": "1.5.2",
   "hideThinkingBlock": true
