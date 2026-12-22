@@ -88,7 +88,6 @@
       system = pkgs.stdenv.hostPlatform.system;
       paj = inputs.paj.packages.${system}.default;
       pajRc = inputs.paj-rc.packages.${system}.default;
-      piCodingAgent = pkgs.callPackage ./_pi-coding-agent.nix {};
       claudeAgentSdk = pkgs.callPackage ./_claude-agent-sdk.nix {
         src = inputs.claude-agent-sdk;
       };
@@ -101,7 +100,7 @@
       programs.paj-voice.enable = true;
 
       home.packages = [
-        piCodingAgent
+        pkgs.pi-coding-agent
         pkgs.ddgr
         pkgs.python3Packages.trafilatura
         paj

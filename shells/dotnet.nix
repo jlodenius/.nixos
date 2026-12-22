@@ -1,7 +1,9 @@
 #
 # .NET development shell
 #
-{pkgs ? import <nixpkgs> {config.allowUnfreePredicate = pkg: builtins.elem (pkgs.lib.getName pkg) ["azuredatastudio"];}}:
+{
+  pkgs ? import <nixpkgs> {config.allowUnfreePredicate = pkg: builtins.elem (pkgs.lib.getName pkg) ["azuredatastudio"];},
+}:
 pkgs.mkShell {
   name = "dotnet-dev-shell";
 
