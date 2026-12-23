@@ -42,9 +42,9 @@ output "China Star Optoelectronics Technology Co., Ltd MND508ZB1-1 Unknown" {
 }
 
 output "Dell Inc. DELL U2725QE 8JM6C34" {
-    mode "2560x1440@119.998"
+    mode "3840x2160@120.000"
     position x=1440 y=0
-    scale 1
+    scale 1.5
 }
 
 spawn-at-startup "swayidle" "-w" "timeout" "600" "qs ipc call -- lock lock" "before-sleep" "qs ipc call -- lock lock" "lock" "qs ipc call -- lock lock"

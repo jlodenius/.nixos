@@ -185,7 +185,20 @@
         inputs.stockfin.packages.${pkgs.stdenv.hostPlatform.system}.default
         discord
         slack
-        teams-for-linux
+        (teams-for-linux.overrideAttrs (old: {
+          # Disabling the Teams shim alone leaves Electron's broken native API visible.
+          postPatch =
+            (old.postPatch or "")
+            + ''
+              substituteInPlace app/browser/tools/documentPictureInPicture.js \
+                --replace-fail 'module.exports = { init };' 'module.exports = {
+                  init(_config, win = globalThis) {
+                    delete win.documentPictureInPicture;
+                    delete win.DocumentPictureInPicture;
+                  }
+                };'
+            '';
+        }))
         nordpass
         bitwarden-desktop
         bitwarden-cli

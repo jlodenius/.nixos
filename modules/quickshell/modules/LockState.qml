@@ -47,7 +47,25 @@ Singleton {
         if (locked && splitAuthentication && !fingerprint.active) fingerprint.start()
     }
 
+    Process {
+        id: keyboardLight
+        property bool turningOff: false
+
+        function sync() {
+            if (running) return
+            turningOff = root.locked
+            const args = ["brightnessctl", "-q", "-d", "*::kbd_backlight"]
+            command = args.concat(turningOff ? ["-s", "set", "0"] : ["-r"])
+            running = true
+        }
+
+        onExited: {
+            if (turningOff !== root.locked) Qt.callLater(sync)
+        }
+    }
+
     onLockedChanged: {
+        keyboardLight.sync()
         if (locked) {
             fingerprintService.reload()
             Qt.callLater(startFingerprint)
